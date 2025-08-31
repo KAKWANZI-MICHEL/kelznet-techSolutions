@@ -6,13 +6,15 @@ A complete monorepo containing both the React frontend and Flask backend for Kel
 
 ```
 kelznet-techSolutions/
-├── frontend/                 # React.js application
+├── frontend/                 # React.js application (Vite)
 │   ├── src/
 │   │   ├── components/      # Reusable React components
 │   │   ├── pages/           # Page components
 │   │   ├── styles/          # CSS stylesheets
 │   │   └── Services/        # API service layer
 │   ├── public/              # Static assets
+│   ├── index.html           # Vite entry HTML
+│   ├── vite.config.js       # Vite configuration
 │   └── package.json         # Frontend dependencies
 │
 ├── backend/                  # Flask API server
@@ -55,9 +57,9 @@ kelznet-techSolutions/
    ```
 
 4. **Access the application:**
-   - **Frontend**: http://localhost:3000
+   - **Frontend**: http://localhost:5173
    - **Backend API**: http://127.0.0.1:5000
-   - **Admin Login**: http://localhost:3000/login
+   - **Admin Login**: http://localhost:5173/login
 
 ## 📋 Available Scripts
 
@@ -68,12 +70,12 @@ kelznet-techSolutions/
 - `npm run install-deps` - Install both frontend and backend dependencies
 - `npm run build` - Build frontend for production
 
-### Frontend Scripts
+### Frontend Scripts (Vite)
 
-- `npm run frontend:dev` - Start React development server (localhost:3000)
-- `npm run frontend:build` - Build React app for production
-- `npm run frontend:test` - Run React tests
+- `npm run frontend:dev` - Start Vite dev server (http://localhost:5173)
+- `npm run frontend:build` - Build frontend (outputs to `frontend/dist`)
 - `npm run frontend:install` - Install frontend dependencies only
+- `cd frontend && npm run preview` - Preview the production build locally
 
 ### Backend Scripts
 
@@ -83,7 +85,7 @@ kelznet-techSolutions/
 ## 🔧 Development
 
 ### Frontend Development
-The React frontend runs on `http://localhost:3000` and includes:
+The React frontend runs on `http://localhost:5173` and includes:
 - Modern React components with hooks
 - React Router for navigation
 - Axios for API communication
@@ -91,7 +93,7 @@ The React frontend runs on `http://localhost:3000` and includes:
 - Material design components
 
 ### Backend Development
-The Flask backend runs on `http://127.0.0.1:8000` and provides:
+The Flask backend runs on `http://127.0.0.1:5000` and provides:
 - RESTful API endpoints
 - SQLAlchemy ORM for database operations
 - Authentication system
@@ -147,7 +149,7 @@ The frontend connects to the Flask backend API. Key integration points:
 ### Frontend Deployment
 ```bash
 npm run frontend:build
-# Deploy the build/ folder to your static hosting service
+# Deploy the frontend/dist folder to your static hosting service
 ```
 
 ### Backend Deployment
@@ -156,6 +158,15 @@ cd backend
 pip install -r requirement.txt
 python run.py
 ```
+
+### Environment Variables
+
+- Frontend (Vite): set `VITE_API_BASE` to override API base URL.
+  - Example `.env` in `frontend/`:
+    ```
+    VITE_API_BASE=http://127.0.0.1:5000/v1
+    ```
+- Backend: set `DATABASE_URL` for Postgres (optional), otherwise SQLite is used.
 
 ### PostgreSQL (Optional, production)
 
@@ -198,7 +209,7 @@ lsof -ti:3000 | xargs kill -9
 
 **CORS Errors:**
 - Ensure backend is running on `http://127.0.0.1:5000`
-- Frontend should be on `http://localhost:3000`
+- Frontend should be on `http://localhost:5173`
 - Check that CORS is properly configured in backend
 
 **Authentication Issues:**

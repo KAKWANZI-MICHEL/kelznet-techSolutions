@@ -17,6 +17,8 @@ def create_app():
             "origins": [
                 "http://localhost:3000",
                 "http://127.0.0.1:3000",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
                 "https://kelznettechsolutions.com",
                 "http://kelznettechsolutions.com",
                 "http://198.251.84.200",
@@ -29,6 +31,8 @@ def create_app():
             "origins": [
                 "http://localhost:3000",
                 "http://127.0.0.1:3000",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
                 "https://kelznettechsolutions.com",
                 "http://kelznettechsolutions.com",
                 "http://198.251.84.200",
