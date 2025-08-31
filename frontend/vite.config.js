@@ -1,8 +1,19 @@
-import { defineConfig } from 'vite';
+import { defineConfig, transformWithEsbuild } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'js-with-jsx',
+      enforce: 'pre',
+      async transform(code, id) {
+        if (id.endsWith('.js') && id.includes('/src/')) {
+          return transformWithEsbuild(code, id, { loader: 'jsx', jsx: 'automatic' });
+        }
+      }
+    }
+  ],
   server: {
     port: 5173,
     open: true
@@ -10,12 +21,8 @@ export default defineConfig({
   preview: {
     port: 5173
   },
-  // Ensure JSX in .js files is handled (CRA used .js with JSX)
-  esbuild: {
-    loader: 'jsx',
-    include: /src\/.*\.js$/
-  },
   optimizeDeps: {
+    entries: ['index.html'],
     esbuildOptions: {
       loader: {
         '.js': 'jsx'
