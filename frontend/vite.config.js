@@ -23,7 +23,6 @@ export default defineConfig({
   },
   optimizeDeps: {
     entries: ['index.html'],
-    include: ['motion-dom'],
     esbuildOptions: {
       loader: {
         '.js': 'jsx'
