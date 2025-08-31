@@ -159,6 +159,15 @@ pip install -r requirement.txt
 python run.py
 ```
 
+### cPanel (Python WSGI) Deployment
+
+1. In cPanel > Setup Python App, choose your Python version and create an app.
+2. Set Application root to `backend/`.
+3. Set Application startup file to `passenger_wsgi.py` and Application entry point to `application`.
+4. Add environment variable `FLASK_ENV=production` and set `DATABASE_URL` if using Postgres.
+5. Click Create/Update and then Restart the app.
+6. For frontend, upload `frontend/dist` to your public_html (or serve via a static host).
+
 ### Environment Variables
 
 - Frontend (Vite): set `VITE_API_BASE` to override API base URL.
