@@ -17,6 +17,9 @@
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
+  "overrides": {
+    "framer-motion": "11.0.0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KAKWANZI-MICHEL/kelznet-tech.git"
