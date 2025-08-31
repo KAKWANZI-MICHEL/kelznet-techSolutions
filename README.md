@@ -157,6 +157,27 @@ pip install -r requirement.txt
 python run.py
 ```
 
+### PostgreSQL (Optional, production)
+
+The project defaults to SQLite locally. If you deploy with PostgreSQL:
+
+1) Install base deps:
+```bash
+pip install -r requirements.txt
+```
+
+2) Add Postgres driver (psycopg v3):
+```bash
+pip install -r requirements-pg.txt
+```
+
+3) Configure the database URL to use psycopg v3 driver:
+```
+export DATABASE_URL="postgresql+psycopg://USER:PASSWORD@HOST:5432/DBNAME"
+```
+
+This avoids Windows toolchain issues and aligns with SQLAlchemy 2.x.
+
 ## 🛠️ Troubleshooting
 
 ### Common Issues
