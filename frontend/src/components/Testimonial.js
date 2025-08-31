@@ -1,25 +1,28 @@
 
 import React, { useState, useEffect } from 'react';
 import '../styles/Testimonial.css';
+import emilyImg from '../Image/emily_ki.png';
+import sarahImg from '../Image/sarah_na.png';
+import khawaImg from '../Image/khawa_jo.png';
 
 const testimonials = [
   {
     text: "I landed my dream job thanks to the practical skills I learned through their courses.",
     name: "Emily Kisitu",
     title: "Software Engineer",
-    image: require('../Image/emily_ki.png'),
+    image: emilyImg,
   },
   {
     text: "The courses transformed the way I approach projects. I'm now confident at work!",
     name: "Sarah Nambuya",
     title: "Frontend Developer",
-    image: require('../Image/sarah_na.png'),
+    image: sarahImg,
   },
   {
     text: "This training equipped me with practical skills, confidence, and a clear path toward a successful career in the industry",
     name: "John Khawa",
     title: "IT Specialist",
-    image: require('../Image/khawa_jo.png'),
+    image: khawaImg,
   }
   
 ];
