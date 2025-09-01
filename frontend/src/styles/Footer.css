@@ -1,0 +1,161 @@
+/* 
+  All styles below are scoped to the footer only.
+  They use the .modern-footer class as a parent selector to avoid affecting the navbar or other components.
+*/
+
+/* Styles the main footer container */
+.modern-footer {
+  background: #3f2104;              /* Sets a dark background color for the footer */
+  color: #f1f1f1;                   /* Sets the text color to a light shade */
+  padding: 32px 0 0 0;              /* Adds space at the top of the footer */
+  font-family: 'Segoe UI', Arial, sans-serif; /* Sets the font for the footer */
+  box-shadow: 0 -2px 16px rgba(0,0,0,0.08); /* Adds a subtle shadow above the footer */
+}
+
+/* Styles the main content area inside the footer */
+.modern-footer .footer-main {
+  display: flex;                    /* Uses flexbox for layout */
+  flex-wrap: wrap;                  /* Allows items to wrap to the next line if needed */
+  justify-content: space-between;   /* Spaces out the child elements */
+  max-width: 1200px;                /* Sets a maximum width for the content */
+  margin: 0 auto;                   /* Centers the content horizontally */
+  padding: 0px 24px;                /* Adds space on the left and right sides */
+  gap: 30px;                        /* Adds space between the brand and links */
+}
+
+/* Styles the branding section (company name and tagline) */
+.modern-footer .footer-brand {
+  flex: 1 1 220px;                  /* Sets how the brand section grows and shrinks */
+  margin-bottom: 16px;              /* Adds space below the brand section */
+}
+
+/* Styles the company name */
+.modern-footer .footer-brand h4 {
+  font-size: 1.5rem;                /* Makes the company name larger */
+  margin-bottom: 6px;               /* Adds a little space below the name */
+  color: #fdfdfd;                   /* Sets the company name color to a blue shade */
+}
+
+/* Styles the company tagline */
+.modern-footer .footer-brand p {
+  font-size: 1rem;                  /* Sets the tagline font size */
+  color: #b0bec5;                   /* Makes the tagline a lighter gray */
+}
+
+/* Styles the container for all link groups (pages, services, contact) */
+.modern-footer .footer-links {
+  display: flex;                    /* Uses flexbox for layout */
+  flex: 2 1 400px;                  /* Sets how the links section grows and shrinks */
+  gap: 32px;                        /* Adds space between each link group */
+  flex-wrap: wrap;                  /* Allows link groups to wrap on small screens */
+  justify-content: flex-end;        /* Aligns link groups to the right */
+}
+
+/* Styles each group of links (pages, services, contact) */
+.modern-footer .link-group {
+  min-width: 180px;                 /* Sets a minimum width for each group */
+  margin-bottom: 12px;              /* Adds space below each group */
+}
+
+/* Styles the title of each link group */
+.modern-footer .link-group span {
+  font-weight: bold;                /* Makes the title bold */
+  color: #f0efef;                   /* Sets the title color to blue */
+  display: block;                   /* Makes the title take up the full width */
+  margin-bottom: 8px;               /* Adds space below the title */
+  letter-spacing: 1px;              /* Adds space between the letters */
+}
+
+/* Styles the containers for navigation links, service tags, and contact info */
+.modern-footer .nav-links,
+.modern-footer .service-tags,
+.modern-footer .contact-info {
+  display: flex;                    /* Uses flexbox for layout */
+  flex-direction: column;           /* Arranges items vertically */
+  gap: 6px;                         /* Adds space between each item */
+}
+
+/* ENSURE PAGE LINKS ARE DIRECTLY BELOW "Pages" */
+.modern-footer .nav-links {
+  align-items: flex-start;          /* Aligns links to the left, directly under "Pages" */
+  margin-left: 0;                   /* Removes any left margin */
+  padding-left: 0;                  /* Removes any left padding */
+}
+
+/* Styles the navigation links and contact links */
+.modern-footer .nav-link,
+.modern-footer .contact-info a {
+  color: #f1f1f1;                   /* Sets the link color to white */
+  text-decoration: none;            /* Removes the underline from links */
+  transition: color 0.2s;           /* Smoothly changes color on hover */
+  display: flex;                    /* Uses flexbox for icon and text alignment */
+  align-items: center;              /* Vertically centers icon and text */
+  gap: 6px;                         /* Adds space between icon and text */
+  font-size: 1rem;                  /* Sets the font size */
+  padding: 2px 0;                   /* Adds a little vertical space for easier clicking */
+}
+
+/* Changes the color of links when hovered */
+.modern-footer .nav-link:hover,
+.modern-footer .contact-info a:hover {
+  color: #aa5f33;                   /* Changes link color to blue on hover */
+}
+
+/* Styles each service tag */
+.modern-footer .service-tags .tag {
+        background-color: #3f2104;       /* Sets a dark background for tags */
+  color: #f1f1f1;                   /* Sets tag text color to white */
+  border-radius: 16px;              /* Rounds the corners of the tag */
+  padding: 5px 12px;                /* Adds space inside the tag */
+  margin-bottom: 2px;               /* Adds a little space below each tag */
+  display: inline-flex;             /* Makes tags sit next to each other if space allows */
+  align-items: center;              /* Vertically centers icon and text */
+  gap: 6px;                         /* Adds space between icon and text */
+  font-size: 0.98rem;               /* Slightly smaller font for tags */
+  transition: background 0.2s;      /* Smoothly changes background on hover */
+}
+
+/* Changes tag background and text color when hovered */
+.modern-footer .service-tags .tag:hover {
+  background: #e09a58;              /* Changes background to blue on hover */
+                /* Changes text color to dark on hover */
+}
+
+/* Styles the contact info text and links */
+.modern-footer .contact-info span,
+.modern-footer .contact-info a {
+  font-size: 1rem;                  /* Sets the font size */
+  display: flex;                    /* Uses flexbox for icon and text alignment */
+  align-items: center;              /* Vertically centers icon and text */
+  gap: 6px;                         /* Adds space between icon and text */
+}
+
+/* Styles the bottom section of the footer */
+.modern-footer .footer-bottom {
+            background-color: #2c1404; /* Sets a slightly darker background */
+  text-align: center;               /* Centers the text */
+  padding: 14px 0;                  /* Adds space above and below the text */
+  margin-top: 24px;                 /* Adds space above the bottom section */
+  font-size: 0.98rem;               /* Slightly smaller font size */
+  color: #b0bec5;                   /* Sets the text color to light gray */
+    /* Adds a top border for separation */
+}
+
+/* Responsive Design: Adjusts layout for screens 900px wide or less */
+@media (max-width: 900px) {
+  .modern-footer .footer-main {
+    flex-direction: column;         /* Stacks items vertically */
+    align-items: flex-start;        /* Aligns items to the left */
+    padding: 0 10px;                /* Reduces horizontal padding */
+    gap: 20px;                      /* Reduces space between sections */
+  }
+  .modern-footer .footer-links {
+    flex-direction: column;         /* Stacks link groups vertically */
+    gap: 18px;                      /* Reduces space between link groups */
+    width: 100%;                    /* Makes link groups take full width */
+  }
+  .modern-footer .link-group {
+    min-width: unset;               /* Removes minimum width for better stacking */
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,161 @@
+/* === Navbar container === */
+.navbar {
+  background-color: #271602;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  margin: 0;
+  height: 70px;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+/* === Logo section === */
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Logo text - hidden by default, shows on hover */
+.logo-text {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Show logo text on hover */
+.logo:hover .logo-text {
+  opacity: 1;
+  transform: translateX(0);
+  margin-left: 0.5rem;
+}
+
+/* Logo icon */
+.logo-icon {
+  font-size: 0rem;
+  margin-right: 0.5rem;
+}
+
+/* Logo image */
+.logo-image {
+  width: 50px;
+}
+
+/* === Navigation Links Container === */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  margin-left: 3rem;  /* Only this spacing from logo */
+}
+
+/* === Styling for each link inside nav bar === */
+.nav-links li a {
+  color: #fff;                  /* White link text */
+  font-weight: 500;            /* Medium font weight for better readability */
+  text-decoration: none;       /* Removes underline from links */
+  font-size: 16px;             /* Sets readable font size */
+  transition: color 0.3s;      /* Smooth color change when hovered */
+}
+
+/* === Hover effect for nav links === */
+.nav-links li a:hover {
+  color: #8b3503;              /* Changes to light brown/orange on hover */
+}
+
+/* === Hamburger Menu Icon (for small screens) === */
+.hamburger {
+  display: none;               /* Hidden by default (only shown on small screens) */
+  flex-direction: column;      /* Arranges the 3 bars vertically */
+  cursor: pointer;             /* Makes cursor a pointer (clickable) */
+  gap: 5px;                    /* Spacing between each line in hamburger icon */
+}
+
+/* === Hamburger menu lines (3 bars) === */
+.hamburger span {
+  height: 3px;                 /* Height of each bar */
+  width: 25px;                 /* Width of each bar */
+  background-color: #fff;      /* White color bars */
+  border-radius: 3px;          /* Rounded edges for a smoother look */
+}
+
+/* === Responsive styling for mobile/tablets (max width: 768px) === */
+@media (max-width: 768px) {
+  
+  /* Reset nav-links for mobile */
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background-color: #271602;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 0;
+    display: none;
+    margin-left: 0;  /* Reset margin for mobile */
+  }
+
+  /* When nav is active (JS adds `.active`), show the links */
+  .nav-links.active {
+    display: flex;
+  }
+
+  /* Show hamburger on mobile */
+  .hamburger {
+    display: flex;
+  }
+}
+/* Add this to the end of your Navbar.css for centered logo and horizontal nav links on mobile */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;      /* Stack logo and nav links vertically */
+    height: auto;                /* Allow height to adjust */
+    align-items: center;         /* Center items horizontally */
+    padding: 10px 0 0 0;        /* Adjust padding for stacked layout */
+  }
+  .logo {
+    margin-bottom: 10px;         /* Space between logo and nav links */
+    margin-left: 0;              /* Remove left margin */
+    justify-content: center;     /* Center logo content */
+  }
+  .nav-links {
+    position: static;            /* Remove absolute positioning */
+    width: 100%;                 /* Full width */
+    flex-direction: row;         /* Arrange links horizontally */
+    justify-content: center;     /* Center nav links horizontally */
+    align-items: center;         /* Center links vertically */
+    gap: 1.5rem;                 /* Space between links */
+    margin-left: 0;              /* Remove left margin */
+    padding: 0 0 10px 0;         /* Padding for spacing */
+    display: flex !important;    /* Always show links on mobile */
+    background: none;            /* Remove background color */
+    box-shadow: none;            /* Remove shadow */
+  }
+  .nav-links li {
+    width: auto;                 /* Let links size naturally */
+  }
+  .nav-links li a {
+    width: auto;
+    padding: 10px 0;
+    font-size: 18px;
+    border-bottom: none;
+    text-align: center;
+  }
+  .hamburger {
+    display: none !important;    /* Hide hamburger menu */
+  }
+}
