@@ -8,7 +8,7 @@ from werkzeug.utils import secure_filename
 from datetime import datetime, timezone
 
 # Create a Blueprint
-about_bp = Blueprint('about', __name__,url_prefix='/api/v1/about')
+about_bp = Blueprint('about', __name__, url_prefix='/api/v1')
 
 # Utility: Get or create the single About record
 def get_or_create_about():
@@ -94,9 +94,8 @@ def admin_edit_about():
     return render_template('admin/edit_about.html', about=about)
 
 
-# --- API (Optional) ---
-# GET JSON data
-@about_bp.route('/v1/about', methods=['GET'])
+# --- API: Get About Data for Frontend ---
+@about_bp.route('/about', methods=['GET'])
 def api_about():
     about = get_or_create_about()
     if hasattr(about, 'error'):

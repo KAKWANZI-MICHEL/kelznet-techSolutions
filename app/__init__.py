@@ -21,7 +21,7 @@ def create_app():
     db.init_app(app)
     jwt.init_app(app)
     cors.init_app(app, resources={
-        r"/v1/*": {
+        r"/api/v1/*": {
             "origins": [
                 "http://localhost:3000",
                 "http://127.0.0.1:3000",
@@ -32,7 +32,7 @@ def create_app():
                 # "http://198.251.84.200",
                 # "https://kelznet-backend.vercel.app"
             ],
-            "allow_headers": ["Content-Type", "Authorization"],
+            "allow_headers": ["Content-Type", "Authorization", "X-Requested-With"],
             "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
         },
         r"/manual": {
@@ -79,6 +79,7 @@ def create_app():
     from app.controllers.contact_controller import contact_bp as contact_banner_bp
     from app.controllers.admin_login_controller import admin_bp
     from app.controllers.performance_controller import performance_bp
+    from app.controllers.dashboard_controller import dashboard_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(service_request_bp)
@@ -90,6 +91,7 @@ def create_app():
     app.register_blueprint(booking_bp)
     app.register_blueprint(about_bp)
     app.register_blueprint(performance_bp)
+    app.register_blueprint(dashboard_bp)
 
     # Simple route for testing
     @app.route('/manual', methods=["GET"])

@@ -80,3 +80,47 @@ def create_booking():
     except Exception as e:
         db.session.rollback()
         return jsonify({'success': False, 'message': str(e)}), 500
+
+# --- API: Get all bookings (for dashboard) ---
+@booking_bp.route('/', methods=['GET'])
+def get_all_bookings():
+    try:
+        bookings = Booking.query.order_by(Booking.created_at.desc()).all()
+        return jsonify({
+            'success': True,
+            'bookings': [booking.to_dict() for booking in bookings],
+            'total': len(bookings)
+        }), 200
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+# --- API: Update booking status ---
+@booking_bp.route('/<int:booking_id>/status', methods=['PUT'])
+def update_booking_status(booking_id):
+    try:
+        data = request.get_json()
+        if not data or 'status' not in data:
+            return jsonify({'success': False, 'message': 'Status is required'}), 400
+
+        booking = Booking.query.get(booking_id)
+        if not booking:
+            return jsonify({'success': False, 'message': 'Booking not found'}), 404
+
+        # Validate status
+        valid_statuses = ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']
+        if data['status'] not in valid_statuses:
+            return jsonify({'success': False, 'message': f'Invalid status. Must be one of: {valid_statuses}'}), 400
+
+        booking.status = data['status']
+        booking.updated_at = datetime.utcnow()
+        db.session.commit()
+
+        return jsonify({
+            'success': True,
+            'message': 'Booking status updated successfully',
+            'booking': booking.to_dict()
+        }), 200
+
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'message': str(e)}), 500
