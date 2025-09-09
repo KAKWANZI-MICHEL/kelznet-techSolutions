@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { Link } from 'react-router-dom';
 import "../styles/Services.css";
 
 const OurServices = () => {
@@ -39,7 +40,7 @@ const OurServices = () => {
       icon: "fas fa-laptop",
       description:
         " We diagnose, troubleshoot, and fix hardware or software issues, restoring optimal performance, preventing future problems, and ensuring the device operates efficiently and reliably.",
-      link: "#",
+      link: "/bookingForm",
     },
     {
       id: 2,
@@ -47,15 +48,15 @@ const OurServices = () => {
       icon: "fas fa-network-wired",
       description:
         "We Design, install, and configure wired or wireless connections, enabling secure, reliable communication and data sharing between devices, systems, and the internet.",
-      link: "#",
+      link: "/bookingForm",
     },
     {
       id: 3,
-      title: "Software Insatllation",
+      title: "Software Installation",
       icon: "fas fa-download",
-      description:"Professional process of setting up, softwares on a client’s computer or network, ensuring it runs correctly, and is ready for immediate use often including updates for smooth operation."
+      description:"Professional process of setting up, softwares on a client's computer or network, ensuring it runs correctly, and is ready for immediate use often including updates for smooth operation."
         ,
-      link: "#",
+      link: "/bookingForm",
     },
     {
       id: 4,
@@ -63,7 +64,7 @@ const OurServices = () => {
       icon: "fas fa-chalkboard-teacher",
       description:
         "We provide individuals or teams with practical skills and knowledge in information and communication technology, enhancing efficiency, productivity, and confidence in using digital tools effectively.",
-      link: "#",
+      link: "/bookingForm",
     },
   ];
 
@@ -105,9 +106,9 @@ const OurServices = () => {
                 
                 <h3 className="service-title">{service.title}</h3>
                 <p className="service-description">{service.description}</p>
-                <a href={service.link} className="modern-service-link">
+                <Link to="/bookingForm" className="modern-service-link">
                   Book Now <span>→</span>
-                </a>
+                </Link>
               </div>
             ))}
           </div>
@@ -123,8 +124,8 @@ const OurServices = () => {
               Contact us today for a free consultation and estimate. We're here to help you with all your IT needs.
             </p>
             <div className="cta-buttons">
-              <a href="/contact" className="modern-btn-primary">Get Started</a>
-              <a href="/bookingForm" className="modern-btn-secondary">Book Consultation</a>
+              <Link to="/contact" className="modern-btn-primary">Get Started</Link>
+              <Link to="/bookingForm" className="modern-btn-secondary">Book Consultation</Link>
             </div>
           </div>
         </div>

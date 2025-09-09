@@ -3,7 +3,8 @@
   background-color: #271602;
   display: flex;
   align-items: center;
-  padding: 0 20px;
+  justify-content: space-between;
+  padding: 0 2rem;
   margin: 0;
   height: 70px;
   position: relative;
@@ -54,11 +55,13 @@
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 1.5rem;
+  gap: 2rem;
   align-items: center;
+  justify-content: center;
   margin: 0;
   padding: 0;
-  margin-left: 3rem;  /* Only this spacing from logo */
+  flex: 1;
+  padding-left: 2rem;
 }
 
 /* === Styling for each link inside nav bar === */
@@ -67,12 +70,17 @@
   font-weight: 500;            /* Medium font weight for better readability */
   text-decoration: none;       /* Removes underline from links */
   font-size: 16px;             /* Sets readable font size */
-  transition: color 0.3s;      /* Smooth color change when hovered */
+  transition: all 0.3s ease;   /* Smooth transitions */
+  padding: 0.5rem 1rem;       /* Add padding for better click area */
+  border-radius: 6px;         /* Rounded corners */
+  display: block;             /* Better alignment */
 }
 
 /* === Hover effect for nav links === */
 .nav-links li a:hover {
-  color: #8b3503;              /* Changes to light brown/orange on hover */
+  color: #f7c66b;              /* Golden hover color */
+  background-color: rgba(247, 198, 107, 0.1);  /* Subtle background highlight */
+  transform: translateY(-1px); /* Slight lift effect */
 }
 
 /* === Hamburger Menu Icon (for small screens) === */
@@ -102,10 +110,13 @@
     width: 100%;
     background-color: #271602;
     flex-direction: column;
-    gap: 20px;
-    padding: 30px 0;
+    gap: 1rem;
+    padding: 2rem 0;
     display: none;
-    margin-left: 0;  /* Reset margin for mobile */
+    margin-left: 0;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 
   /* When nav is active (JS adds `.active`), show the links */

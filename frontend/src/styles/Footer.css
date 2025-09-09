@@ -9,36 +9,39 @@
 
 /* Main footer content */
 .footer-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
-  gap: 2rem;
+  align-items: flex-start;
 }
 
 /* Brand section */
+.footer-brand {
+  max-width: 300px;
+}
+
 .footer-brand h4 {
   color: #f7c66b;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  margin: 0 0 0.25rem 0;
+  margin: 0 0 0.5rem 0;
   letter-spacing: -0.025em;
 }
 
 .footer-brand p {
   color: #d4c5a9;
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   margin: 0;
   font-weight: 400;
+  line-height: 1.6;
 }
 
 /* Links section */
 .footer-links {
-  display: flex;
-  gap: 3rem;
-  align-items: flex-start;
+  display: contents;
 }
 
 .link-group > span {
@@ -95,6 +98,32 @@
   gap: 0.5rem;
 }
 
+/* Navigation tags (same style as service tags) */
+.nav-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-tags .nav-tag {
+  background: rgba(247, 198, 107, 0.15);
+  color: #f7c66b;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid rgba(247, 198, 107, 0.3);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.nav-tags .nav-tag:hover {
+  background: rgba(247, 198, 107, 0.25);
+  border-color: rgba(247, 198, 107, 0.5);
+  transform: translateY(-2px);
+}
+
 /* Bottom bar */
 .footer-bottom {
   background: rgba(26, 8, 0, 0.8);
@@ -112,16 +141,14 @@
 /* Responsive design */
 @media (max-width: 768px) {
   .footer-main {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     text-align: center;
     padding: 1.5rem 1rem;
-    gap: 1.5rem;
+    gap: 2rem;
   }
-  
-  .footer-links {
-    flex-direction: column;
-    gap: 1.5rem;
-    width: 100%;
+
+  .nav-tags {
+    justify-content: center;
   }
   
   .service-tags {

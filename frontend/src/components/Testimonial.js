@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/Testimonial.css';
 
 const testimonials = [
@@ -173,8 +174,8 @@ function Testimonial() {
             <h2>Ready to Join Our Success Stories?</h2>
             <p>Experience the KelzNet difference and transform your business today.</p>
             <div className="cta-buttons">
-              <button className="cta-btn primary">Get Started</button>
-              <button className="cta-btn secondary">Learn More</button>
+              <Link to="/services" className="cta-btn primary">Get Started</Link>
+              <Link to="/about" className="cta-btn secondary">Learn More</Link>
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import '../styles/Contact.css';
 import { FaPhoneAlt, FaMapMarkerAlt, FaClock, FaFacebookF, FaTwitter, FaInstagram, FaEnvelope } from 'react-icons/fa';
@@ -262,8 +263,8 @@ const ContactUs = () => {
               in today's digital landscape.
             </p>
             <div className="cta-buttons">
-              <a href="/services" className="modern-btn-primary">View Our Services</a>
-              <a href="/bookingForm" className="modern-btn-secondary">Book Consultation</a>
+              <Link to="/services" className="modern-btn-primary">View Our Services</Link>
+              <Link to="/bookingForm" className="modern-btn-secondary">Book Consultation</Link>
             </div>
           </div>
         </div>
